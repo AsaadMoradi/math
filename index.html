@@ -1,136 +1,646 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>نمودار ون با IRANSans</title>
-  <style>
-       @font-face {
-         font-family: 'IRANSans';
-         src: url('/fonts/IRANSans.woff2') format('woff2');
-         font-weight: 100 900;
-         font-style: normal;
-         font-display: swap;
-       }
-    
-    :root{ --bg:#0f172a; --muted:#94a3b8; --text:#e5e7eb; --accent:#22d3ee; --good:#34d399; --warn:#fbbf24 }
-    *{box-sizing:border-box}
-    body{ margin:0; font-family: 'IRANSans', Vazirmatn, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif; background: radial-gradient(1200px 800px at 80% -10%, #0ea5e9 0%, transparent 40%), radial-gradient(900px 600px at -10% 120%, #22d3ee 0%, transparent 40%), var(--bg); color:var(--text); min-height:100dvh }
-    .container{ max-width:1100px; margin:0 auto; padding:24px; display:grid; gap:20px }
-    header{display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap}
-    h1{font-size:clamp(20px, 2vw + 16px, 34px); margin:0; line-height:1.2}
-    .card{ background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.25); backdrop-filter: blur(8px) }
-    label{display:block; font-weight:700; margin-bottom:6px}
-    textarea{ width:100%; min-height:64px; resize:vertical; border-radius:14px; border:1px solid rgba(255,255,255,.15); background:#0b1220; color:var(--text); padding:12px 14px; font-size:16px; line-height:1.6 }
-    .row{ display:grid; gap:16px; grid-template-columns: 1fr }
-    @media (min-width:900px){ .row{ grid-template-columns: 1fr 1fr } }
-    .hint{font-size:14px; color:var(--muted)}
-    .btns{ display:flex; gap:10px; flex-wrap:wrap; margin-top:10px }
-    button{ border:1px solid rgba(255,255,255,.18); background:#0a0f1e; color:var(--text); padding:10px 14px; border-radius:14px; cursor:pointer; font-weight:700 }
-    button.primary{ background: linear-gradient(90deg, #06b6d4, #22d3ee); color:#001018; border-color: transparent }
-    .results{ display:grid; gap:14px; grid-template-columns: 1fr }
-    @media (min-width:900px){ .results{ grid-template-columns: 1fr 1fr } }
-    .result-item{ padding:14px; border-radius:14px; background:#0b1220; border:1px solid rgba(255,255,255,.08) }
-    .set{ font-family: 'IRANSans', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Courier New', monospace; font-size:16px; line-height:1.6; display:block; margin-top:6px; padding:10px 12px; border-radius:12px; background:#040914; border:1px dashed rgba(255,255,255,.12); overflow:auto }
-    .venn-wrap{ display:grid; grid-template-columns: 1fr; gap:12px }
-    @media (min-width:900px){ .venn-wrap{ grid-template-columns: 520px 1fr } }
-    svg{ width:100%; height:auto; }
-    .venn-svg{ background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent); border-radius:12px; padding:12px }
-    .region-label{ font-weight:800; font-size:13px }
-    .footer{ color:var(--muted); font-size:13px; text-align:center; margin-top:6px }
-  </style>
+
+<meta charset="UTF-8">
+
+<title>دوره های آموزش برنامه نویسی</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Vazirmatn;
+}
+
+body{
+
+background:#edf2ff;
+display:flex;
+justify-content:center;
+padding:40px;
+
+}
+
+.poster{
+
+width:794px;
+min-height:1123px;
+background:#fdfdfd;
+
+border-radius:40px;
+
+overflow:hidden;
+
+box-shadow:
+0 25px 60px rgba(0,0,0,.18);
+
+}
+
+/************************/
+/******** Header *********/
+/************************/
+
+.header{
+
+padding:45px;
+
+background:linear-gradient(135deg,#3f7dff,#5d9dff,#6dc8ff);
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.header:before{
+
+content:'';
+
+position:absolute;
+
+width:400px;
+height:400px;
+
+background:#ffffff22;
+
+border-radius:50%;
+
+top:-150px;
+left:-120px;
+
+}
+
+.header:after{
+
+content:'';
+
+position:absolute;
+
+width:280px;
+height:280px;
+
+background:#ffffff20;
+
+border-radius:50%;
+
+bottom:-120px;
+right:-80px;
+
+}
+
+.title{
+
+position:relative;
+
+z-index:2;
+
+text-align:center;
+
+font-size:55px;
+
+font-weight:900;
+
+color:white;
+
+text-shadow:
+0 8px 20px rgba(0,0,0,.2);
+
+}
+
+.subtitle{
+
+position:relative;
+
+z-index:2;
+
+margin-top:12px;
+
+text-align:center;
+
+font-size:22px;
+
+color:white;
+
+}
+
+/********************/
+/***** COURSES ******/
+/********************/
+
+.courses{
+
+padding:35px;
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:25px;
+
+}
+
+.card{
+
+background:#fff;
+
+border-radius:35px;
+
+padding:30px;
+
+box-shadow:
+
+12px 12px 30px rgba(0,0,0,.10),
+
+-10px -10px 25px rgba(255,255,255,.95);
+
+transition:.4s;
+
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.web{
+
+background:linear-gradient(160deg,#377dff,#4f8dff);
+
+color:white;
+
+}
+
+.scratch{
+
+background:linear-gradient(160deg,#ff8d22,#ffae45);
+
+color:white;
+
+}
+
+.card h2{
+
+font-size:38px;
+
+margin-bottom:8px;
+
+font-weight:900;
+
+}
+
+.card h3{
+
+font-size:22px;
+
+margin-bottom:18px;
+
+}
+
+.card ul{
+
+list-style:none;
+
+line-height:2.1;
+
+font-size:20px;
+
+}
+
+.card li{
+
+padding-right:15px;
+
+position:relative;
+
+}
+
+.card li:before{
+
+content:"✔";
+
+position:absolute;
+
+right:-5px;
+
+}
+
+/**********************/
+/****** INFO **********/
+/**********************/
+
+.info{
+
+display:grid;
+
+grid-template-columns:repeat(5,1fr);
+
+gap:18px;
+
+padding:0 35px;
+
+}
+
+.box{
+
+background:white;
+
+padding:22px;
+
+border-radius:28px;
+
+text-align:center;
+
+box-shadow:
+
+8px 8px 18px rgba(0,0,0,.09),
+
+-8px -8px 18px white;
+
+}
+
+.icon{
+
+font-size:45px;
+
+margin-bottom:12px;
+
+}
+
+.box h4{
+
+font-size:18px;
+
+}
+
+.box p{
+
+margin-top:10px;
+
+font-size:17px;
+
+}
+
+/********************/
+/****** ADV *********/
+/********************/
+
+.advantages{
+
+padding:35px;
+
+}
+
+.advantages h2{
+
+font-size:40px;
+
+text-align:center;
+
+color:#2b53ff;
+
+margin-bottom:30px;
+
+}
+
+.grid{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:18px;
+
+}
+
+.adv{
+
+background:white;
+
+padding:25px;
+
+border-radius:28px;
+
+display:flex;
+
+align-items:center;
+
+gap:18px;
+
+box-shadow:
+
+8px 8px 18px rgba(0,0,0,.08),
+
+-8px -8px 18px white;
+
+}
+
+.number{
+
+width:70px;
+height:70px;
+
+border-radius:50%;
+
+background:linear-gradient(#ffb74d,#ff9800);
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:32px;
+
+font-weight:bold;
+
+color:white;
+
+flex-shrink:0;
+
+}
+
+.adv span{
+
+font-size:19px;
+
+line-height:1.8;
+
+}
+
+/********************/
+/***** Teacher *******/
+/********************/
+
+.teacher{
+
+margin:35px;
+
+background:linear-gradient(140deg,#284dff,#4d87ff);
+
+border-radius:40px;
+
+display:flex;
+
+align-items:center;
+
+padding:30px;
+
+color:white;
+
+box-shadow:
+
+0 25px 40px rgba(0,0,0,.15);
+
+}
+
+.teacher img{
+
+width:210px;
+
+height:210px;
+
+object-fit:cover;
+
+border-radius:30px;
+
+margin-left:30px;
+
+background:white;
+
+padding:8px;
+
+}
+
+.teacher h2{
+
+font-size:42px;
+
+margin-bottom:15px;
+
+}
+
+.teacher h3{
+
+font-size:24px;
+
+margin-bottom:10px;
+
+}
+
+.teacher p{
+
+font-size:20px;
+
+line-height:2;
+
+}
+
+.footer{
+
+text-align:center;
+
+padding:25px;
+
+font-size:22px;
+
+font-weight:bold;
+
+color:#555;
+
+}
+
+</style>
+
 </head>
+
 <body>
-  <div class="container">
-    <header>
-      <h1>نمودار ون — اجتماع، اشتراک و تفاضل مجموعه‌ها</h1>
-      <span class="hint">ورودی با اعداد فارسی • جداکننده: «،» یا «و» یا کاما</span>
-    </header>
 
-    <section class="card">
-      <div class="row">
-        <div>
-          <label for="setA">مجموعۀ A</label>
-          <textarea id="setA" placeholder="مثال: {۱، ۲ و ۳}"></textarea>
-          <div class="hint">می‌توانید جداکننده‌ها را به‌صورت «،» فارسی، «,» انگلیسی، اسپیس یا «و» بنویسید. پرانتز و آکولاد اختیاری است.</div>
-        </div>
-        <div>
-          <label for="setB">مجموعۀ B</label>
-          <textarea id="setB" placeholder="مثال: {۳، ۴ و ۵}"></textarea>
-          <div class="hint">خروجی‌ها با اعداد فارسی نمایش داده می‌شوند. اگر فونت IRANSans نصب باشد، تایپ‌ها با آن نمایش داده می‌شوند.</div>
-        </div>
-      </div>
-      <div class="btns">
-        <button class="primary" id="btnCalc">محاسبه و رسم نمودار ون</button>
-        <button id="btnSample">نمونۀ سریع</button>
-        <button id="btnClear">پاکسازی</button>
-      </div>
-    </section>
+<div class="poster">
 
-    <section class="card venn-wrap">
-      <div class="venn-svg">
-        <svg viewBox="0 0 520 300" id="vennSVG" preserveAspectRatio="xMidYMid meet">
-          <g id="circles">
-            <circle id="cA" cx="190" cy="150" r="110" fill="#06b6d4" fill-opacity="0.18" stroke="#06b6d4" stroke-opacity="0.35" stroke-width="2" />
-            <circle id="cB" cx="330" cy="150" r="110" fill="#34d399" fill-opacity="0.18" stroke="#34d399" stroke-opacity="0.35" stroke-width="2" />
-          </g>
-          <text x="120" y="50" text-anchor="middle" class="region-label">A</text>
-          <text x="400" y="50" text-anchor="middle" class="region-label">B</text>
-          <g id="regionAonly" transform="translate(120,150)"></g>
-          <g id="regionBoth" transform="translate(260,150)"></g>
-          <g id="regionBonly" transform="translate(400,150)"></g>
-          <rect x="10" y="10" width="140" height="56" rx="8" fill="#001018" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.04" />
-          <text x="20" y="30" style="font-size:12px; font-weight:700">A: <tspan id="countA">۰</tspan></text>
-          <text x="20" y="46" style="font-size:12px; font-weight:700">B: <tspan id="countB">۰</tspan></text>
-        </svg>
-      </div>
+<div class="header">
 
-      <div>
-        <h3 style="margin-top:0">نتایج عددی</h3>
-        <div class="results">
-          <div class="result-item">
-            <div class="region-label">A ∪ B — اجتماع</div>
-            <code class="set" id="outUnion">{ }</code>
-          </div>
-          <div class="result-item">
-            <div class="region-label">A ∩ B — اشتراک</div>
-            <code class="set" id="outInter">{ }</code>
-          </div>
-          <div class="result-item">
-            <div class="region-label">A − B</div>
-            <code class="set" id="outDiffAB">{ }</code>
-          </div>
-          <div class="result-item">
-            <div class="region-label">B − A</div>
-            <code class="set" id="outDiffBA">{ }</code>
-          </div>
-          <div class="result-item">
-            <div class="region-label">A △ B — تفاضل متقارن</div>
-            <code class="set" id="outSymm">{ }</code>
-          </div>
-        </div>
-        <div class="footer">توضیح: اگر از «و» در ورودی استفاده کنید، برنامه آن را مانند «،» در نظر می‌گیرد و در مجموعه با کاما تایپ می‌کند.</div>
-      </div>
-    </section>
+<div class="title">
 
-  </div>
+🚀 آموزش برنامه نویسی
 
-  <script>
-    const faToEnDigitsMap = { '۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9', '٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9' };
-    const enToFaDigitsMap = {'0':'۰','1':'۱','2':'۲','3':'۳','4':'۴','5':'۵','6':'۶','7':'۷','8':'۸','9':'۹'};
-    function faToEnDigits(str){ return str.replace(/[۰-۹٠-٩]/g, d => faToEnDigitsMap[d] || d); }
-    function enToFaDigits(str){ return str.replace(/[0-9]/g, d => enToFaDigitsMap[d] || d); }
-    function normalizeInput(raw){ if(!raw) return []; let s = raw.trim().replace(/[{}\[\]()]/g, ' ').replace(/\s*و\s*/g, ',').replace(/[،]/g, ',').replace(/[؛;]/g, ',').replace(/\s+/g, ' '); s = faToEnDigits(s); const parts = s.split(/[,\s]+/).filter(Boolean); const nums = []; const seen = new Set(); for(const p of parts){ const n = Number(p); if(Number.isFinite(n) && !seen.has(n)){ seen.add(n); nums.push(n); } } return nums; }
-    function setOps(A, B){ const a = new Set(A); const b = new Set(B); const union = [...new Set([...a, ...b])]; const inter = [...a].filter(x => b.has(x)); const diffAB = [...a].filter(x => !b.has(x)); const diffBA = [...b].filter(x => !a.has(x)); const symm = [...diffAB, ...diffBA]; return { union, inter, diffAB, diffBA, symm } }
-    function formatSet(arr){ return `{ ${enToFaDigits(arr.join(', '))} }` }
-    function renderVennTexts(diffA, inter, diffB){ ['regionAonly','regionBoth','regionBonly'].forEach(id=>{ const g = document.getElementById(id); while(g.firstChild) g.removeChild(g.firstChild); });
-      function addTextGroup(gid, items){ const g = document.getElementById(gid); if(items.length === 0) return; const txt = enToFaDigits(items.join(', ')); const lines = txt.split(/,\s*/); const startY = -10 - Math.floor((lines.length-1)/2)*16; lines.forEach((ln, i)=>{ const t = document.createElementNS('http://www.w3.org/2000/svg','text'); t.setAttribute('x', '0'); t.setAttribute('y', String(startY + i*16)); t.setAttribute('text-anchor','middle'); t.setAttribute('font-size','14'); t.setAttribute('font-family','IRANSans, Vazirmatn, sans-serif'); t.textContent = ln; g.appendChild(t); }); }
-      addTextGroup('regionAonly', diffA); addTextGroup('regionBoth', inter); addTextGroup('regionBonly', diffB); document.getElementById('countA').textContent = enToFaDigits(String(diffA.length + inter.length)); document.getElementById('countB').textContent = enToFaDigits(String(diffB.length + inter.length)); }
-    function compute(){ const aRaw = document.getElementById('setA').value; const bRaw = document.getElementById('setB').value; const A = normalizeInput(aRaw); const B = normalizeInput(bRaw); const {union, inter, diffAB, diffBA, symm} = setOps(A, B); document.getElementById('outUnion').textContent = formatSet(union); document.getElementById('outInter').textContent = formatSet(inter); document.getElementById('outDiffAB').textContent = formatSet(diffAB); document.getElementById('outDiffBA').textContent = formatSet(diffBA); document.getElementById('outSymm').textContent = formatSet(symm); renderVennTexts(diffAB, inter, diffBA); document.getElementById('setA').value = `{ ${enToFaDigits(A.join(', '))} }`; document.getElementById('setB').value = `{ ${enToFaDigits(B.join(', '))} }`; }
-    document.getElementById('btnCalc').addEventListener('click', compute);
-    document.getElementById('btnClear').addEventListener('click', ()=>{ document.getElementById('setA').value = ''; document.getElementById('setB').value = ''; document.querySelectorAll('.set').forEach(el=>el.textContent = '{ }'); ['regionAonly','regionBoth','regionBonly'].forEach(id=>{ const g=document.getElementById(id); while(g.firstChild) g.removeChild(g.firstChild); }); document.getElementById('countA').textContent = '۰'; document.getElementById('countB').textContent = '۰'; document.getElementById('setA').focus(); });
-    document.getElementById('btnSample').addEventListener('click', ()=>{ document.getElementById('setA').value = '{ ۱، ۲ و ۳ }'; document.getElementById('setB').value = '{ ۳، ۴ و ۵ }'; compute(); });
-    ['setA','setB'].forEach(id=>{ document.getElementById(id).addEventListener('keydown', e=>{ if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); compute(); } }); });
-  </script>
+</div>
+
+<div class="subtitle">
+
+دوره های مجازی ویژه دانش آموزان و معلمان
+
+</div>
+
+</div>
+
+<div class="courses">
+
+<div class="card web">
+
+<h2>برنامه نویسی وب</h2>
+
+<h3>(مقدماتی)</h3>
+
+<ul>
+
+<li>ویژه دانش آموزان متوسطه اول</li>
+
+<li>ویژه معلمان</li>
+
+<li>۸ جلسه</li>
+
+<li>پروژه محور</li>
+
+<li>ظرفیت ۱۰ نفر</li>
+
+</ul>
+
+</div>
+
+<div class="card scratch">
+
+<h2>Scratch</h2>
+
+<h3>(مقدماتی)</h3>
+
+<ul>
+
+<li>ویژه دوره دوم ابتدایی</li>
+
+<li>۵ جلسه</li>
+
+<li>پروژه محور</li>
+
+<li>کلاس در شاد</li>
+
+<li>بدون گواهینامه</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="info">
+
+<div class="box">
+<div class="icon">👨‍💻</div>
+<h4>ظرفیت</h4>
+<p>۱۰ نفر</p>
+</div>
+
+<div class="box">
+<div class="icon">💻</div>
+<h4>پروژه محور</h4>
+<p>کاملاً عملی</p>
+</div>
+
+<div class="box">
+<div class="icon">📜</div>
+<h4>گواهینامه</h4>
+<p>ندارد</p>
+</div>
+
+<div class="box">
+<div class="icon">📱</div>
+<h4>بستر آموزش</h4>
+<p>شاد</p>
+</div>
+
+<div class="box">
+<div class="icon">🚀</div>
+<h4>ادامه دوره</h4>
+<p>سطوح پیشرفته</p>
+</div>
+
+</div>
+
+<div class="advantages">
+
+<h2>مزایای دوره</h2>
+
+<div class="grid">
+
+<div class="adv">
+<div class="number">1</div>
+<span>
+آماده سازی برای جشنواره نوجوان خوارزمی،
+ملی مهارت،
+جابربن حیان و سایر مسابقات
+</span>
+</div>
+
+<div class="adv">
+<div class="number">2</div>
+<span>
+تضمین یادگیری همراه با پشتیبانی کامل
+</span>
+</div>
+
+<div class="adv">
+<div class="number">3</div>
+<span>
+عضویت در گروه پرسش و پاسخ تخصصی
+</span>
+</div>
+
+<div class="adv">
+<div class="number">4</div>
+<span>
+هزینه بسیار مناسب
+</span>
+</div>
+
+<div class="adv">
+<div class="number">5</div>
+<span>
+امکان انجام پروژه ها روی رایانه شخصی منزل
+</span>
+</div>
+
+</div>
+
+</div>
+
+<div class="teacher">
+
+<img src="teacher.jpg">
+
+<div>
+
+<h2>دکتر اسعد مرادی</h2>
+
+<h3>دکتری مهندسی کامپیوتر</h3>
+
+<p>
+
+سرگروه هوش مصنوعی آموزش و پرورش استان کردستان
+
+<br><br>
+
+برگزاری دوره های تخصصی برنامه نویسی ویژه دانش آموزان
+
+</p>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+🌐 کلاس ها در بستر مجازی شاد
+
+</div>
+
+</div>
+
 </body>
+
 </html>
